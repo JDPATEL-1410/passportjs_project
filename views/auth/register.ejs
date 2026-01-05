@@ -1,0 +1,79 @@
+<%- include('../partials/navbar') %>
+
+<main class="main-content">
+  <div class="container">
+    <div class="form-container">
+      <div class="card">
+        <div class="card-header">
+          <h2 class="text-center">Create Account</h2>
+        </div>
+        
+        <!-- Flash Messages -->
+        <% if (error && error.length > 0) { %>
+          <div class="alert alert-error"><%= error %></div>
+        <% } %>
+        <% if (success && success.length > 0) { %>
+          <div class="alert alert-success"><%= success %></div>
+        <% } %>
+
+        <form action="/register" method="POST">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input 
+              type="text" 
+              id="username" 
+              name="username" 
+              placeholder="Enter username"
+              required
+              minlength="3"
+              maxlength="30"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input 
+              type="email" 
+              id="email" 
+              name="email" 
+              placeholder="Enter email"
+              required
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input 
+              type="password" 
+              id="password" 
+              name="password" 
+              placeholder="Enter password"
+              required
+              minlength="6"
+            >
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input 
+              type="password" 
+              id="confirmPassword" 
+              name="confirmPassword" 
+              placeholder="Confirm password"
+              required
+              minlength="6"
+            >
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">Register</button>
+        </form>
+
+        <p class="text-center mt-2">
+          Already have an account? <a href="/login">Login here</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>

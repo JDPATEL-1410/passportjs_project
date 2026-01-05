@@ -1,0 +1,38 @@
+<%- include('partials/navbar') %>
+
+<main class="main-content">
+  <div class="container">
+    <!-- Hero Section -->
+    <div class="hero">
+      <h1>Welcome to Blog System</h1>
+      <p>Share your thoughts, ideas, and stories with the world</p>
+      <div class="hero-actions">
+        <% if (user) { %>
+          <a href="/blogs/new" class="btn btn-primary">Create Your First Blog</a>
+          <a href="/blogs" class="btn btn-secondary">Browse All Blogs</a>
+        <% } else { %>
+          <a href="/register" class="btn btn-primary">Get Started</a>
+          <a href="/blogs" class="btn btn-secondary">Browse Blogs</a>
+        <% } %>
+      </div>
+    </div>
+
+    <!-- Features Section -->
+    <div class="blog-grid">
+      <div class="card">
+        <h3>✍️ Write & Share</h3>
+        <p>Create beautiful blog posts and share your knowledge with the community.</p>
+      </div>
+      <div class="card">
+        <h3>🔒 Secure Authentication</h3>
+        <p>Your account is protected with industry-standard security practices.</p>
+      </div>
+      <div class="card">
+        <h3>📝 Full Control</h3>
+        <p>Edit and manage your own blog posts with complete control.</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,53 @@
+<%- include('../partials/navbar') %>
+
+<main class="main-content">
+  <div class="container">
+    <div class="card-header">
+      <h1 class="text-center">All Blogs</h1>
+      <% if (user) { %>
+        <p class="text-center">
+          <a href="/blogs/new" class="btn btn-primary">Create New Blog</a>
+        </p>
+      <% } %>
+    </div>
+
+    <!-- Flash Messages -->
+    <% if (error && error.length > 0) { %>
+      <div class="alert alert-error"><%= error %></div>
+    <% } %>
+    <% if (success && success.length > 0) { %>
+      <div class="alert alert-success"><%= success %></div>
+    <% } %>
+
+    <!-- Blogs Grid -->
+    <% if (blogs && blogs.length > 0) { %>
+      <div class="blog-grid">
+        <% blogs.forEach(blog => { %>
+          <div class="blog-card">
+            <div class="blog-card-content">
+              <h3 class="blog-card-title"><%= blog.title %></h3>
+              <p class="blog-card-description"><%= blog.description %></p>
+              <div class="blog-card-meta">
+                <span>By: <strong><%= blog.author.username %></strong></span>
+                <span><%= new Date(blog.createdAt).toLocaleDateString() %></span>
+              </div>
+              <div class="blog-card-actions">
+                <a href="/blogs/<%= blog._id %>" class="btn btn-primary">Read More</a>
+              </div>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <div class="card text-center">
+        <h3>No blogs found</h3>
+        <p>Be the first to create a blog post!</p>
+        <% if (user) { %>
+          <a href="/blogs/new" class="btn btn-primary">Create Blog</a>
+        <% } %>
+      </div>
+    <% } %>
+  </div>
+</main>
+
+<%- include('../partials/footer') %>
